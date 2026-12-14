@@ -8,10 +8,9 @@ export default function DraftPage() {
   useEffect(() => {
     const fetchSongs = async () => {
       try {
-        const response = await fetch('https://api.phish.net/v5/songs.json?apikey=10645D7F59011FFA82A')
+        const response = await fetch('/api/songs')
         const data = await response.json()
-        const songs = data.data.map((song) => song.title).sort()
-        setSongPool(songs)
+        setSongPool(data.songs || [])
       } catch (error) {
         console.error('Error fetching songs:', error)
       }
